@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Floating UI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  overflow-x: hidden;
+  color: white;
+  background: linear-gradient(-45deg, #0f2027, #2c5364, #1a1a2e, #16213e);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+}
+
+/* BACKGROUND ANIMATION */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* NAVBAR */
+nav {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  padding: 15px 40px;
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.05);
+  display: flex;
+  justify-content: space-between;
+  z-index: 100;
+}
+
+nav h1 { font-size: 18px; }
+nav ul { display: flex; gap: 20px; list-style: none; }
+
+nav a {
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+}
+nav a:hover { opacity: 0.7; }
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  z-index: 10;
+  max-width: 600px;
+}
+
+.hero h2 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  opacity: 0.7;
+  margin-bottom: 20px;
+}
+
+/* BUTTON */
+.btn {
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 0 15px rgba(0,198,255,0.6);
+}
+
+.btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(0,198,255,1);
+}
+
+/* FLOATING ELEMENTS */
+.float {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(20px);
+  opacity: 0.4;
+}
+
+/* DIFFERENT DEPTHS */
+.layer1 { animation: float1 10s ease-in-out infinite; }
+.layer2 { animation: float2 14s ease-in-out infinite; }
+.layer3 { animation: float3 18s ease-in-out infinite; }
+
+/* SHAPES */
+.f1 { width: 200px; height: 200px; background: #00c6ff; top: 10%; left: 10%; }
+.f2 { width: 150px; height: 150px; background: #ff6ec4; top: 30%; right: 10%; }
+.f3 { width: 120px; height: 120px; background: #00ffcc; bottom: 20%; left: 20%; }
+.f4 { width: 180px; height: 180px; background: #ffffff; bottom: 10%; right: 15%; }
+
+/* FLOAT ANIMATIONS (PARALLAX EFFECT) */
+@keyframes float1 {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-40px) scale(1.1); }
+}
+@keyframes float2 {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-60px) scale(1.2); }
+}
+@keyframes float3 {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+/* PARTICLES */
+.particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: particleMove linear infinite;
+}
+
+@keyframes particleMove {
+  from { transform: translateY(100vh); opacity: 0; }
+  to { transform: translateY(-10vh); opacity: 1; }
+}
+
+/* SECTION */
+.section {
+  padding: 80px 20px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+
+.section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* GLASS CARD */
+.card {
+  margin: auto;
+  max-width: 600px;
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  background: rgba(255,255,255,0.05);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero h2 { font-size: 2rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <h1 <button class="btn">AURA  </h1>
+  <ul>
+    <li><a href="#">Home</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+  <div class="hero-content">
+    <h2>AURA CLOSET </h2>
+    <p>aligent and premium cloths </p>
+    <button class="btn">Explore</button>
+  </div>
+
+  <!-- FLOATING SHAPES -->
+  <div class="float layer1 f1"></div>
+  <div class="float layer2 f2"></div>
+  <div class="float layer3 f3"></div>
+  <div class="float layer1 f4"></div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="card">
+    <h2>Premium Experience</h2>
+    <p>asthetic hoodies , juckets , tshirts , linan pants , streerwear baggy trackpants , premium shirts and much more .</p>
+  </div>
+</section>
+
+<script>
+/* SCROLL FADE-IN */
+const sections = document.querySelectorAll('.section');
+
+window.addEventListener('scroll', () => {
+  sections.forEach(section => {
+    const top = section.getBoundingClientRect().top;
+    if (top < window.innerHeight - 100) {
+      section.classList.add('show');
+    }
+  });
+});
+
+/* PARTICLE GENERATOR */
+function createParticle() {
+  const particle = document.createElement('div');
+  particle.classList.add('particle');
+
+  particle.style.left = Math.random() * 100 + "vw";
+  particle.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(particle);
+
+  setTimeout(() => particle.remove(), 10000);
+}
+
+setInterval(createParticle, 200);
+</script>
+
+</body>
+</html>
